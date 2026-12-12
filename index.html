@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mon Sport">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mon Sport</title>
+<style>
+:root{
+  --bg:#0B0B0F; --card:#15151C; --card2:#1D1D26; --line:#272731; --ink:#F4F4F7; --soft:#8B8B99; --mute:#55555F;
+  --accent:#C8FF3D; --accent-ink:#0B0B0F;
+  --r:22px;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,select,textarea{font:inherit;color:inherit}
+.disp{font-family:-apple-system,"SF Pro Display","Segoe UI",Roboto,sans-serif;font-weight:800;letter-spacing:-.02em}
+main{padding:calc(var(--st) + 16px) 18px calc(var(--sb) + 110px);max-width:560px;margin:0 auto}
+
+/* En-tête */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700}
+h1{margin:4px 0 0;font-size:34px;line-height:1.02;text-transform:uppercase;font-style:italic}
+h3{margin:26px 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700}
+.navs{display:flex;gap:8px}
+.round{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.round:active,.btn:active,.set:active,.chip:active,.row:active{transform:scale(.95)}
+.round svg{width:18px;height:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--soft)}
+.pill.acc{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 20px;border-radius:16px;font-weight:800;background:var(--card2);border:1px solid var(--line);transition:transform .1s}
+.btn.acc{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.full{width:100%}
+.btn.sm{height:38px;padding:0 14px;border-radius:12px;font-size:14px}
+.btn.danger{color:#FF5C6C}
+
+/* Hero séance */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:20px;background:var(--card);border:1px solid var(--line);margin-bottom:20px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,var(--c) 0%,transparent 55%);opacity:.28;pointer-events:none}
+.hero-in{position:relative;display:flex;gap:18px;align-items:center}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .v b{font-size:26px;font-style:italic;line-height:1}
+.ring .v small{display:block;font-size:10px;letter-spacing:.12em;color:var(--soft);font-weight:700;margin-top:2px}
+.hero .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:var(--c);color:#0B0B0F}
+.hero .name{font-size:26px;line-height:1.05;margin:8px 0 6px;text-transform:uppercase;font-style:italic}
+.hero .meta{font-size:14px;color:var(--soft);display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta span{display:inline-flex;gap:5px;align-items:center}
+.hero-actions{position:relative;display:flex;gap:8px;margin-top:16px}
+
+/* Carte exercice */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;transition:opacity .2s}
+.ex.done{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.ex-head{display:flex;align-items:center;gap:12px}
+.ex-num{width:34px;height:34px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-weight:800;font-style:italic;color:var(--soft);flex:none}
+.ex.done .ex-num{background:var(--c);color:#0B0B0F}
+.ex-t{flex:1;min-width:0}
+.ex-name{font-weight:800;font-size:17px;line-height:1.2}
+.ex-meta{font-size:13px;color:var(--soft);margin-top:2px}
+.ex-all{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--mute);flex:none}
+.ex.done .ex-all{background:var(--c);border-color:var(--c);color:#0B0B0F}
+.ex-all svg{width:16px;height:16px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.set{min-width:52px;height:52px;padding:0 8px;border-radius:16px;background:var(--card2);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .15s}
+.set b{font-size:16px;font-weight:800;line-height:1}
+.set small{font-size:9px;letter-spacing:.1em;color:var(--soft);font-weight:700;margin-top:3px}
+.set.on{background:var(--c);border-color:var(--c);color:#0B0B0F}
+.set.on small{color:rgba(0,0,0,.55)}
+.load{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--soft)}
+.load input{width:72px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);text-align:center;font-weight:800;color:var(--ink)}
+
+.note{width:100%;min-height:80px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);padding:14px;resize:vertical;color:var(--ink)}
+.empty{text-align:center;padding:34px 20px;background:var(--card);border:1px dashed var(--line);border-radius:28px}
+.empty .big{font-size:46px;margin-bottom:6px}
+.empty p{color:var(--soft);margin:6px 0 18px}
+
+/* Calendrier */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px}
+.cal-h{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.1em;margin-bottom:6px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:15px;position:relative;color:var(--ink)}
+.day.out{visibility:hidden}
+.day.full{background:var(--c);color:#0B0B0F}
+.day.part{box-shadow:inset 0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.day.plan::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:var(--c)}
+.day.miss{color:var(--mute)}
+.day.miss::after{opacity:.35}
+.day.today{outline:2px solid var(--ink);outline-offset:1px}
+.day.future{color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stat b{display:block;font-size:32px;font-style:italic;line-height:1}
+.stat span{font-size:12px;color:var(--soft);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.stat.acc{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.stat.acc span{color:rgba(0,0,0,.6)}
+
+/* Routines */
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:16px}
+.seg button{flex:1;height:40px;border-radius:12px;font-weight:800;font-size:14px;color:var(--soft)}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;width:100%;text-align:left;transition:transform .1s}
+.bar{width:6px;align-self:stretch;border-radius:4px;background:var(--c);flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:17px;font-weight:800}
+.row .t span{font-size:13px;color:var(--soft)}
+.chev{color:var(--mute);width:18px;height:18px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dayname{width:46px;font-weight:800;font-style:italic;text-transform:uppercase;font-size:15px}
+.week{display:flex;gap:6px;margin-top:6px}
+.week span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.week span.on{background:var(--c)}
+
+/* Progrès */
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px 12px}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .b{width:100%;max-width:28px;border-radius:8px;background:var(--card2);min-height:4px}
+.bars .b.on{background:var(--accent)}
+.bars small{font-size:10px;color:var(--mute);font-weight:700}
+.bars em{font-style:normal;font-size:12px;font-weight:800}
+.rec{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.rec:last-child{border:0}
+.rec b{font-style:italic;font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+
+/* Barre d'onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;padding:8px 8px calc(var(--sb) + 8px);
+  background:rgba(11,11,15,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-top:1px solid var(--line)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--mute);padding:4px 0}
+.tabs svg{width:25px;height:25px}
+.tabs button.on{color:var(--accent)}
+
+/* Minuteur de repos */
+.rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 84px);z-index:25;display:flex;align-items:center;gap:10px;
+  background:var(--accent);color:var(--accent-ink);padding:8px 8px 8px 18px;border-radius:999px;font-weight:800;box-shadow:0 10px 30px rgba(200,255,61,.25);animation:pop .25s}
+.rest .tm{font-size:20px;font-style:italic;min-width:52px;font-variant-numeric:tabular-nums}
+.rest button{height:34px;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.12);font-weight:800;font-size:13px}
+.rest.over{background:#fff}
+@keyframes pop{from{transform:translateX(-50%) scale(.8);opacity:0}}
+
+/* Feuilles (bottom sheets) */
+.sheet-wrap{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap.enter{animation:fade .2s}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#121218;border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;padding:10px 18px calc(var(--sb) + 22px)}
+.sheet-wrap.enter .sheet{animation:up .28s cubic-bezier(.2,.9,.3,1)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h2{margin:0 0 4px;font-size:24px;text-transform:uppercase;font-style:italic}
+.sheet .sub{color:var(--soft);font-size:14px;margin-bottom:16px}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;position:sticky;top:-10px;background:#121218;padding:6px 0;z-index:2}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes fade{from{background:rgba(0,0,0,0)}}
+.field{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;color:var(--ink);font-weight:700;font-size:17px}
+.colors{display:flex;gap:10px;margin:14px 0 6px}
+.colors button{width:36px;height:36px;border-radius:50%;background:var(--c);border:3px solid transparent}
+.colors button.on{border-color:#fff}
+.ed{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.ed-top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ed-top b{flex:1;font-size:16px;min-width:0}
+.ed-top .mini{width:32px;height:32px;border-radius:10px;background:var(--card2);display:grid;place-items:center;color:var(--soft)}
+.ed-top .mini svg{width:15px;height:15px}
+.grp{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:var(--card2);padding:3px 7px;border-radius:6px}
+.ed-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stp{background:var(--card2);border-radius:12px;padding:8px 6px 6px;text-align:center}
+.stp label{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.stp div{display:flex;align-items:center;justify-content:space-between}
+.stp button{width:34px;height:34px;border-radius:10px;font-size:20px;font-weight:700;color:var(--accent)}
+.stp b{font-size:17px;font-style:italic}
+.search{position:relative;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.lib{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.lib .t{flex:1}
+.lib .t b{display:block;font-weight:700}
+.lib .t span{font-size:12px;color:var(--soft)}
+.lib .add{width:34px;height:34px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--accent);font-size:20px;font-weight:700}
+.lib .add.on{background:var(--accent);color:var(--accent-ink)}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;text-align:left;font-weight:800}
+.choice.on{border-color:var(--accent)}
+.choice i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dl{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dl span{color:var(--soft)}
+.dl b.ok{color:var(--accent)}
+
+/* Célébration */
+.cele{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(200,255,61,.35),rgba(0,0,0,.75) 60%);animation:fade .3s}
+.cele div{text-align:center;animation:boom .5s cubic-bezier(.2,1.6,.4,1)}
+.cele b{display:block;font-size:44px;font-style:italic;text-transform:uppercase;color:var(--accent);line-height:1}
+.cele span{font-size:64px}
+.cele p{color:#fff;font-weight:700;margin:10px 0 0}
+@keyframes boom{from{transform:scale(.4);opacity:0}}
+.toast{position:fixed;left:50%;top:calc(var(--st) + 14px);transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;border-radius:999px;font-size:14px;animation:pop .25s}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<div id="restBox"></div>
+<nav class="tabs" id="tabs">
+  <button data-a="tab" data-t="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Aujourd'hui</button>
+  <button data-a="tab" data-t="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</button>
+  <button data-a="tab" data-t="routines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Routines</button>
+  <button data-a="tab" data-t="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</button>
+</nav>
+<div id="sheets"></div>
+<div id="fx"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+/* ---------- Utilitaires ---------- */
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const todayKey=()=>keyOf(new Date());
+const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const JOURS=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const JC=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const COLORS=['#C8FF3D','#FF7A3D','#3DD6FF','#A57CFF','#FF4D8D','#FFD23D'];
+const ORDER=[1,2,3,4,5,6,0]; // semaine du lundi au dimanche
+const fmtTime=s=>s>=60?(s%60?`${Math.floor(s/60)}:${pad(s%60)}`:`${s/60} min`):`${s} s`;
+const fmtKg=v=>(Math.round(v*10)/10).toString().replace('.',',');
+
+const I={
+  chev:'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
+  right:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+};
+
+/* ---------- Bibliothèque d'exercices ---------- */
+const GROUPS=['Pectoraux','Dos','Épaules','Bras','Jambes','Fessiers','Abdos','Cardio','Mobilité'];
+// [nom, groupe, type r=répétitions t=durée, séries, reps|secondes, repos]
+const LIB=[
+ ['Développé couché','Pectoraux','r',4,10,90],['Développé incliné haltères','Pectoraux','r',3,10,90],['Pompes','Pectoraux','r',3,15,60],
+ ['Pompes déclinées','Pectoraux','r',3,12,60],['Écarté à la poulie','Pectoraux','r',3,12,60],['Écarté haltères','Pectoraux','r',3,12,60],['Dips','Pectoraux','r',3,10,90],
+ ['Tractions','Dos','r',4,8,120],['Rowing barre','Dos','r',4,10,90],['Rowing haltère','Dos','r',3,10,60],['Tirage vertical','Dos','r',3,12,90],
+ ['Tirage horizontal','Dos','r',3,12,90],['Soulevé de terre','Dos','r',4,6,150],['Pull-over','Dos','r',3,12,60],['Superman','Dos','t',3,30,30],
+ ['Développé militaire','Épaules','r',4,8,90],['Développé haltères assis','Épaules','r',3,10,90],['Élévations latérales','Épaules','r',3,15,60],
+ ['Oiseau','Épaules','r',3,15,60],['Face pull','Épaules','r',3,15,60],['Pike push-up','Épaules','r',3,10,60],
+ ['Curl biceps barre','Bras','r',3,10,60],['Curl haltères','Bras','r',3,12,60],['Curl marteau','Bras','r',3,12,60],
+ ['Extension triceps poulie','Bras','r',3,12,60],['Barre au front','Bras','r',3,10,60],['Dips sur banc','Bras','r',3,15,60],['Pompes diamant','Bras','r',3,12,60],
+ ['Squat','Jambes','r',4,8,120],['Squat goblet','Jambes','r',3,12,90],['Squat bulgare','Jambes','r',3,10,90],['Fentes','Jambes','r',3,12,60],
+ ['Presse à cuisses','Jambes','r',4,12,90],['Leg extension','Jambes','r',3,15,60],['Leg curl','Jambes','r',3,12,60],['Mollets debout','Jambes','r',4,15,45],
+ ['Chaise contre le mur','Jambes','t',3,45,45],['Squat sauté','Jambes','r',3,15,60],
+ ['Hip thrust','Fessiers','r',4,10,90],['Soulevé de terre roumain','Fessiers','r',3,10,90],['Pont fessier','Fessiers','r',3,15,45],
+ ['Abduction machine','Fessiers','r',3,15,45],['Kickback poulie','Fessiers','r',3,12,45],
+ ['Gainage','Abdos','t',3,45,30],['Gainage latéral','Abdos','t',3,30,30],['Crunch','Abdos','r',3,20,30],['Relevé de jambes','Abdos','r',3,12,45],
+ ['Russian twist','Abdos','r',3,20,30],['Mountain climbers','Abdos','t',3,30,30],['Roue abdominale','Abdos','r',3,10,60],['Hollow hold','Abdos','t',3,30,30],
+ ['Course à pied','Cardio','t',1,1800,0],['Vélo','Cardio','t',1,1800,0],['Rameur','Cardio','t',1,900,0],['Corde à sauter','Cardio','t',5,60,30],
+ ['Burpees','Cardio','r',4,12,60],['Jumping jacks','Cardio','t',3,45,20],['Marche rapide','Cardio','t',1,2400,0],['Tapis incliné','Cardio','t',1,1200,0],
+ ['Étirements','Mobilité','t',1,600,0],['Rotation des épaules','Mobilité','r',2,15,0],['Fente du coureur','Mobilité','t',2,30,0],
+ ['Chat-vache','Mobilité','r',2,10,0],['Yoga flow','Mobilité','t',1,900,0],['Foam roller','Mobilité','t',1,300,0],
+];
+function makeEx(name,over={}){
+  const l=LIB.find(x=>x[0]===name)||[name,'Perso','r',3,10,60];
+  return Object.assign({id:uid(),name:l[0],group:l[1],type:l[2],sets:l[3],reps:l[2]==='r'?l[4]:10,secs:l[2]==='t'?l[4]:30,kg:0,rest:l[5]},over);
+}
+
+/* ---------- Données ---------- */
+const KEY='mon-sport-v1';
+function defaults(){
+  const R=(name,color,list)=>({id:uid(),name,color,exercises:list.map(([n,o])=>makeEx(n,o))});
+  const push=R('Haut du corps','#C8FF3D',[['Développé couché',{kg:40}],['Développé militaire',{kg:20}],['Tractions'],['Rowing haltère',{kg:16}],['Curl haltères',{kg:10}],['Extension triceps poulie',{kg:15}]]);
+  const legs=R('Jambes & fessiers','#FF7A3D',[['Squat',{kg:50}],['Hip thrust',{kg:40}],['Fentes'],['Leg curl',{kg:25}],['Mollets debout']]);
+  const core=R('Abdos & cardio','#3DD6FF',[['Corde à sauter'],['Gainage'],['Crunch'],['Russian twist'],['Mountain climbers']]);
+  const run=R('Course','#A57CFF',[['Course à pied'],['Étirements']]);
+  return {routines:[push,legs,core,run],plan:{1:push.id,2:legs.id,3:null,4:push.id,5:core.id,6:run.id,0:null},log:{}};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.routines)S=defaults();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+save();
+
+const ui={tab:'today',date:todayKey(),month:(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)})(),seg:'list'};
+const routine=id=>S.routines.find(r=>r.id===id);
+
+/* Ce qui est prévu un jour donné */
+function dayInfo(k){
+  const log=S.log[k];
+  const rid=(log&&'rid' in log)?log.rid:(S.plan[parseKey(k).getDay()]??null);
+  if(!rid)return{rest:true,log,rid:null};
+  const r=routine(rid);
+  // jours passés : on garde la séance telle qu'elle était ce jour-là
+  if(log&&log.ex&&(k<todayKey()||!r))return{rid,name:log.name,color:log.color,ex:log.ex,log,rest:false};
+  if(r)return{rid,name:r.name,color:r.color,ex:r.exercises,log,rest:false};
+  return{rest:true,log,rid:null};
+}
+function progress(k){
+  const d=dayInfo(k);if(d.rest)return null;
+  let total=0,done=0;
+  d.ex.forEach(e=>{total+=e.sets;const a=(d.log?.done?.[e.id])||[];for(let i=0;i<e.sets;i++)if(a[i])done++});
+  return{total,done,pct:total?done/total:0,info:d};
+}
+function ensureLog(k){
+  const d=dayInfo(k);
+  const log=S.log[k]||(S.log[k]={done:{},kg:{}});
+  log.done=log.done||{};log.kg=log.kg||{};
+  if(!('rid' in log))log.rid=d.rid;
+  if(!d.rest){log.name=d.name;log.color=d.color;log.ex=clone(d.ex)}
+  return log;
+}
+const kgOf=(k,e)=>{const v=S.log[k]?.kg?.[e.id];return v!=null?v:e.kg};
+const estMin=ex=>Math.max(1,Math.round(ex.reduce((s,e)=>s+e.sets*((e.type==='t'?e.secs:e.reps*3.5)+e.rest),0)/60));
+
+/* ---------- Rendu ---------- */
+function ring(p,c,size=96,w=9){
+  const r=(size-w)/2,C=2*Math.PI*r;
+  return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="#272731" stroke-width="${w}" fill="none"/>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" style="transition:stroke-dashoffset .4s"/></svg>`;
+}
+function dateLabel(k){
+  const d=parseKey(k),t=todayKey();
+  const rel=k===t?"Aujourd'hui":k===addDays(t,-1)?'Hier':k===addDays(t,1)?'Demain':JOURS[d.getDay()];
+  return `${rel} · ${d.getDate()} ${MOIS[d.getMonth()]}`;
+}
+
+function vToday(){
+  const k=ui.date,p=progress(k),d=p?p.info:dayInfo(k);
+  let h=`<div class="top"><div><div class="eyebrow">${dateLabel(k)}</div><h1 class="disp">${d.rest?'Repos':'Ma séance'}</h1></div>
+  <div class="navs"><button class="round" data-a="day" data-d="-1" aria-label="Jour précédent">${I.left}</button><button class="round" data-a="day" data-d="1" aria-label="Jour suivant">${I.right}</button></div></div>`;
+  if(k!==todayKey())h+=`<div style="margin:-6px 0 14px"><button class="pill acc" data-a="gotoday">← Revenir à aujourd'hui</button></div>`;
+  if(d.rest){
+    h+=`<div class="empty"><div class="big">😴</div><b class="disp" style="font-size:22px;text-transform:uppercase;font-style:italic">Jour de repos</b>
+    <p>Récupère bien. Les muscles grandissent pendant le repos.</p><button class="btn acc" data-a="pickday">Faire une séance quand même</button></div>`;
+  }else{
+    const c=d.color,pct=Math.round(p.pct*100);
+    h+=`<div class="hero" style="--c:${c}"><div class="hero-in"><div class="ring">${ring(p.pct,c)}<div class="v"><div><b class="disp">${pct}%</b><small>FAIT</small></div></div></div>
+      <div style="min-width:0"><span class="tag">${JOURS[parseKey(k).getDay()]}</span><div class="name disp">${esc(d.name)}</div>
+      <div class="meta"><span>✓ ${p.done}/${p.total} séries</span><span>⏱ ~${estMin(d.ex)} min</span><span>${d.ex.length} exos</span></div></div></div>
+      <div class="hero-actions"><button class="btn sm" data-a="pickday">Changer de séance</button>${p.done?`<button class="btn sm" data-a="resetday">Tout décocher</button>`:''}</div></div>`;
+    d.ex.forEach((e,idx)=>{
+      const a=d.log?.done?.[e.id]||[];const n=a.slice(0,e.sets).filter(Boolean).length;const full=n>=e.sets;
+      const kg=kgOf(k,e);
+      const meta=e.type==='t'?`${e.sets} × ${fmtTime(e.secs)}`:`${e.sets} × ${e.reps} reps${kg?` · ${fmtKg(kg)} kg`:''}`;
+      h+=`<div class="ex ${full?'done':''}" style="--c:${c}"><div class="ex-head"><div class="ex-num">${full?'✓':idx+1}</div>
+        <div class="ex-t"><div class="ex-name">${esc(e.name)}</div><div class="ex-meta">${meta}${e.rest?` · repos ${fmtTime(e.rest)}`:''}</div></div>
+        <button class="ex-all" data-a="allsets" data-ex="${e.id}" aria-label="Tout cocher">${I.check}</button></div><div class="sets">`;
+      for(let i=0;i<e.sets;i++)h+=`<button class="set ${a[i]?'on':''}" data-a="set" data-ex="${e.id}" data-i="${i}"><b>${a[i]?'✓':(e.type==='t'?fmtTime(e.secs).replace(' ',''):e.reps)}</b><small>SÉRIE ${i+1}</small></button>`;
+      h+=`</div>`;
+      if(e.type==='r'&&e.group!=='Cardio'&&e.group!=='Mobilité')h+=`<div class="load">Charge du jour <input type="number" inputmode="decimal" step="0.5" min="0" value="${kg||''}" placeholder="0" data-kg="${e.id}"> kg</div>`;
+      h+=`</div>`;
+    });
+    if(!d.ex.length)h+=`<div class="empty"><p>Cette séance n'a pas encore d'exercices.</p><button class="btn acc" data-a="editr" data-id="${d.rid}">Ajouter des exercices</button></div>`;
+  }
+  h+=`<h3>Notes du jour</h3><textarea class="note" data-note placeholder="Sensations, fatigue, ce qu'il faut changer…">${esc(S.log[k]?.note||'')}</textarea>`;
+  return h;
+}
+
+function vCal(){
+  const m=ui.month,y=m.getFullYear(),mo=m.getMonth(),t=todayKey();
+  const first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+  let h=`<div class="top"><div><div class="eyebrow">Calendrier</div><h1 class="disp" style="font-size:30px;white-space:nowrap">${MOIS[mo]} <span style="color:var(--mute)">${y}</span></h1></div>
+  <div class="navs"><button class="round" data-a="month" data-d="-1">${I.left}</button><button class="round" data-a="month" data-d="1">${I.right}</button></div></div>
+  <div class="cal"><div class="cal-h">${['L','M','M','J','V','S','D'].map(x=>`<div>${x}</div>`).join('')}</div><div class="cal-g">`;
+  for(let i=0;i<first;i++)h+=`<div class="day out"></div>`;
+  let sess=0,sets=0,full=0;
+  for(let dd=1;dd<=days;dd++){
+    const k=keyOf(new Date(y,mo,dd)),p=progress(k);let cls='day',c='#C8FF3D';
+    if(p){c=p.info.color;
+      if(p.done){sess++;sets+=p.done;if(p.pct>=1){full++;cls+=' full'}else cls+=' part'}
+      else{cls+=' plan';if(k<t)cls+=' miss';}
+    }
+    if(k>t)cls+=' future';if(k===t)cls+=' today';
+    h+=`<button class="${cls}" style="--c:${c}" data-a="calday" data-k="${k}">${dd}</button>`;
+  }
+  h+=`</div><div class="legend"><span><i style="background:var(--accent)"></i>Séance complète</span><span><i style="box-shadow:inset 0 0 0 2px var(--accent)"></i>Commencée</span><span><i style="width:6px;height:6px;border-radius:50%;background:var(--accent);vertical-align:1px"></i>Prévue</span></div></div>
+  <h3>Ce mois-ci</h3><div class="stats"><div class="stat acc"><b class="disp">${sess}</b><span>Séances</span></div><div class="stat"><b class="disp">${full}</b><span>Complètes</span></div>
+  <div class="stat"><b class="disp">${sets}</b><span>Séries</span></div><div class="stat"><b class="disp">${streak()}</b><span>Jours sans rater</span></div></div>
+  <h3>Couleurs des séances</h3><div style="display:flex;flex-wrap:wrap;gap:8px">${S.routines.map(r=>`<span class="chip" style="--c:${r.color}"><i></i>${esc(r.name)}</span>`).join('')}</div>`;
+  return h;
+}
+
+function vRoutines(){
+  let h=`<div class="top"><div><div class="eyebrow">Paramétrage</div><h1 class="disp">Routines</h1></div></div>
+  <div class="seg"><button class="${ui.seg==='list'?'on':''}" data-a="seg" data-s="list">Mes séances</button><button class="${ui.seg==='plan'?'on':''}" data-a="seg" data-s="plan">Ma semaine</button></div>`;
+  if(ui.seg==='list'){
+    S.routines.forEach(r=>{
+      const days=ORDER.filter(d=>S.plan[d]===r.id);
+      h+=`<button class="row" style="--c:${r.color}" data-a="editr" data-id="${r.id}"><span class="bar"></span><span class="t"><b>${esc(r.name)}</b>
+      <span>${r.exercises.length} exercices · ~${estMin(r.exercises)} min${days.length?' · '+days.map(d=>JC[d]).join(', '):''}</span>
+      <div class="week">${ORDER.map(d=>`<span class="${S.plan[d]===r.id?'on':''}"></span>`).join('')}</div></span>${I.chev}</button>`;
+    });
+    h+=`<button class="btn acc full" data-a="newr" style="margin-top:6px">${I.plus.replace('<svg','<svg width="20" height="20"')} Nouvelle séance</button>`;
+  }else{
+    h+=`<p style="color:var(--soft);margin:0 0 14px;font-size:14px">Choisis la séance de chaque jour. Elle apparaîtra automatiquement dans « Aujourd'hui ».</p>`;
+    ORDER.forEach(d=>{
+      const r=routine(S.plan[d]);
+      h+=`<button class="row" data-a="planday" data-d="${d}"><span class="dayname disp">${JC[d]}</span><span class="t">${r?`<span class="chip" style="--c:${r.color}"><i></i>${esc(r.name)}</span>`:`<span class="chip" style="color:var(--soft)">😴 Repos</span>`}</span>${I.chev}</button>`;
+    });
+  }
+  return h;
+}
+
+function streak(){
+  let k=todayKey(),n=0;
+  const p0=progress(k);if(!p0||!p0.done)k=addDays(k,-1); // aujourd'hui pas encore fait : on part d'hier
+  for(let i=0;i<730;i++){
+    const p=progress(k);
+    if(p&&!p.done)break;
+    if(!p&&!S.log[k]&&!Object.keys(S.log).some(x=>x<=k))break;
+    n++;k=addDays(k,-1);
+  }
+  return n;
+}
+function vStats(){
+  const t=todayKey();
+  const keys=Object.keys(S.log).filter(k=>k<=t);
+  let sess=0,sets=0;keys.forEach(k=>{const p=progress(k);if(p&&p.done){sess++;sets+=p.done}});
+  // semaine en cours
+  const now=new Date(),mon=addDays(t,-((now.getDay()+6)%7));
+  let wDone=0,wPlan=0;for(let i=0;i<7;i++){const p=progress(addDays(mon,i));if(p){wPlan++;if(p.done)wDone++}}
+  // 8 dernières semaines
+  const weeks=[];for(let w=7;w>=0;w--){const st=addDays(mon,-7*w);let c=0;for(let i=0;i<7;i++){const p=progress(addDays(st,i));if(p&&p.done)c++}weeks.push({st,c})}
+  const max=Math.max(3,...weeks.map(w=>w.c));
+  // records
+  const rec={};keys.forEach(k=>{const p=progress(k);if(!p||!p.done)return;p.info.ex.forEach(e=>{const a=S.log[k].done?.[e.id]||[];if(!a.some(Boolean))return;
+    const kg=kgOf(k,e);if(e.type==='r'&&kg>0){if(!rec[e.name]||kg>rec[e.name].v)rec[e.name]={v:kg,k}}});});
+  const recs=Object.entries(rec).sort((a,b)=>b[1].v-a[1].v).slice(0,10);
+  let h=`<div class="top"><div><div class="eyebrow">Ton évolution</div><h1 class="disp">Progrès</h1></div></div>
+  <div class="stats"><div class="stat acc"><b class="disp">${wDone}/${wPlan}</b><span>Cette semaine</span></div><div class="stat"><b class="disp">${streak()}</b><span>Jours sans rater</span></div>
+  <div class="stat"><b class="disp">${sess}</b><span>Séances au total</span></div><div class="stat"><b class="disp">${sets}</b><span>Séries validées</span></div></div>
+  <h3>Séances par semaine</h3><div class="bars">${weeks.map((w,i)=>`<div class="col"><em>${w.c||''}</em><div class="b ${i===7?'on':''}" style="height:${w.c/max*100}%"></div><small>${parseKey(w.st).getDate()}/${parseKey(w.st).getMonth()+1}</small></div>`).join('')}</div>
+  <h3>Records de charge</h3>`;
+  h+=recs.length?`<div class="box">${recs.map(([n,r])=>`<div class="rec"><span>${esc(n)}<br><small style="color:var(--soft)">${dateLabel(r.k).split(' · ')[1]}</small></span><b class="disp">${fmtKg(r.v)} kg</b></div>`).join('')}</div>`
+    :`<div class="empty" style="padding:22px"><p style="margin:0">Note tes charges pendant tes séances : tes records s'afficheront ici.</p></div>`;
+  h+=`<h3>Sauvegarde</h3><p style="color:var(--soft);font-size:14px;margin:0 0 12px">Tes données restent sur ton iPhone. Fais une sauvegarde de temps en temps pour ne rien perdre.</p>
+  <div style="display:flex;gap:8px"><button class="btn full" data-a="export">Exporter</button><button class="btn full" data-a="import">Importer</button></div>`;
+  return h;
+}
+
+const VIEWS={today:vToday,cal:vCal,routines:vRoutines,stats:vStats};
+function render(keepScroll){
+  const y=window.scrollY;
+  $('#view').innerHTML=VIEWS[ui.tab]();
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===ui.tab));
+  if(keepScroll)window.scrollTo(0,y);
+}
+
+/* ---------- Feuilles ---------- */
+let sheets=[];
+function openSheet(fn){sheets.push({fn,fresh:true});renderSheets()}
+function closeSheet(){sheets.pop();renderSheets()}
+function renderSheets(){
+  const sc=[...document.querySelectorAll('#sheets .sheet')].map(s=>s.scrollTop);
+  $('#sheets').innerHTML=sheets.map((s,i)=>`<div class="sheet-wrap ${s.fresh?'enter':''}" data-si="${i}"><div class="sheet"><div class="grab"></div>${s.fn()}</div></div>`).join('');
+  document.querySelectorAll('#sheets .sheet').forEach((s,i)=>{if(sc[i])s.scrollTop=sc[i]});
+  sheets.forEach(s=>s.fresh=false);
+  document.body.style.overflow=sheets.length?'hidden':'';
+}
+function choiceSheet(title,sub,current,onPick){
+  openSheet(()=>`<h2 class="disp">${title}</h2><div class="sub">${sub}</div>
+    ${S.routines.map(r=>`<button class="choice ${current===r.id?'on':''}" style="--c:${r.color}" data-a="choose" data-v="${r.id}"><i></i>${esc(r.name)}<span style="margin-left:auto;color:var(--soft);font-weight:600;font-size:13px">${r.exercises.length} exos</span></button>`).join('')}
+    <button class="choice ${!current?'on':''}" data-a="choose" data-v="">😴 Repos</button>`);
+  choiceSheet.cb=onPick;
+}
+
+/* Éditeur de séance */
+let draft=null,libFilter={q:'',g:'Tous'},libAdded=0;
+function editRoutine(id){
+  const r=routine(id);draft=r?clone(r):{id:uid(),name:'Nouvelle séance',color:COLORS[S.routines.length%COLORS.length],exercises:[],isNew:true};
+  openSheet(vEditor);
+}
+function stp(label,val,f,i,d){return `<div class="stp"><label>${label}</label><div><button data-a="step" data-f="${f}" data-i="${i}" data-d="-${d}">−</button><b class="disp">${val}</b><button data-a="step" data-f="${f}" data-i="${i}" data-d="${d}">+</button></div></div>`}
+function vEditor(){
+  const d=draft;
+  let h=`<div class="sheet-top"><button class="btn sm" data-a="edcancel">Annuler</button><b>${d.isNew?'Nouvelle':'Modifier'}</b><button class="btn sm acc" data-a="edsave">Enregistrer</button></div>
+  <input class="field" data-edname value="${esc(d.name)}" placeholder="Nom de la séance" maxlength="40">
+  <div class="colors">${COLORS.map(c=>`<button class="${d.color===c?'on':''}" style="--c:${c}" data-a="edcolor" data-c="${c}" aria-label="Couleur"></button>`).join('')}</div>
+  <h3>Exercices · ${d.exercises.length} · ~${estMin(d.exercises)} min</h3>`;
+  d.exercises.forEach((e,i)=>{
+    h+=`<div class="ed"><div class="ed-top"><b>${esc(e.name)}</b><span class="grp">${esc(e.group)}</span>
+    <button class="mini" data-a="edmove" data-i="${i}" data-d="-1">${I.up}</button><button class="mini" data-a="edmove" data-i="${i}" data-d="1">${I.down}</button><button class="mini" data-a="eddel" data-i="${i}" style="color:#FF5C6C">${I.trash}</button></div>
+    <div class="ed-g">${stp('Séries',e.sets,'sets',i,1)}${e.type==='t'?stp('Durée',fmtTime(e.secs),'secs',i,e.secs>=300?60:(e.secs>=60?15:5)):stp('Répétitions',e.reps,'reps',i,1)}
+    ${e.type==='r'?stp('Charge',e.kg?fmtKg(e.kg)+' kg':'—','kg',i,2.5):`<div class="stp" style="display:grid;place-items:center"><button class="btn sm" data-a="edtype" data-i="${i}" style="color:var(--soft);width:auto;height:30px;font-size:12px">Passer en reps</button></div>`}
+    ${stp('Repos',e.rest?fmtTime(e.rest):'—','rest',i,15)}</div>
+    ${e.type==='r'?`<div style="text-align:right;margin-top:8px"><button data-a="edtype" data-i="${i}" style="font-size:12px;color:var(--soft);font-weight:700">Passer en durée ⏱</button></div>`:''}</div>`;
+  });
+  h+=`<button class="btn acc full" data-a="openlib">${I.plus.replace('<svg','<svg width="20" height="20"')} Ajouter un exercice</button>`;
+  if(!d.isNew)h+=`<div style="display:flex;gap:8px;margin-top:22px"><button class="btn full" data-a="eddup">Dupliquer</button><button class="btn full danger" data-a="edremove">Supprimer</button></div>`;
+  return h;
+}
+function vLib(){
+  return `<div class="sheet-top"><b class="disp" style="font-size:22px;text-transform:uppercase;font-style:italic">Exercices</b><button class="btn sm acc" data-a="libdone">Terminé${libAdded?` (${libAdded})`:''}</button></div>
+  <div class="search"><input class="field" data-libq placeholder="🔍  Rechercher un exercice" value="${esc(libFilter.q)}" style="font-weight:600"></div>
+  <div class="chips">${['Tous',...GROUPS].map(g=>`<button class="chip ${libFilter.g===g?'on':''}" data-a="libg" data-g="${g}">${g}</button>`).join('')}</div>
+  <div id="libList">${libList()}</div>
+  <h3>Créer mon exercice</h3>
+  <input class="field" data-customname placeholder="Nom (ex : Tirage poulie basse)" style="margin-bottom:8px">
+  <div style="display:flex;gap:8px;margin-bottom:8px"><select class="field" data-customgroup>${GROUPS.map(g=>`<option>${g}</option>`).join('')}</select>
+  <select class="field" data-customtype><option value="r">Répétitions</option><option value="t">Durée</option></select></div>
+  <button class="btn full" data-a="custom">Ajouter cet exercice</button>`;
+}
+function libList(){
+  const q=libFilter.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const items=LIB.filter(l=>(libFilter.g==='Tous'||l[1]===libFilter.g)&&(!q||l[0].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q)));
+  if(!items.length)return `<p style="color:var(--soft);text-align:center;padding:16px">Aucun résultat. Crée-le juste en dessous 👇</p>`;
+  return items.map(l=>{const n=draft.exercises.filter(e=>e.name===l[0]).length;
+    return `<button class="lib" data-a="libadd" data-n="${esc(l[0])}"><span class="t"><b>${esc(l[0])}</b><span>${l[1]} · ${l[2]==='t'?`${l[3]} × ${fmtTime(l[4])}`:`${l[3]} × ${l[4]} reps`}</span></span><span class="add ${n?'on':''}">${n?'✓':'+'}</span></button>`}).join('');
+}
+
+/* Détail d'un jour (calendrier) */
+function daySheet(k){
+  openSheet(()=>{
+    const p=progress(k);
+    let h=`<h2 class="disp">${dateLabel(k)}</h2>`;
+    if(!p){h+=`<div class="sub">Jour de repos</div>`}
+    else{
+      h+=`<div class="sub"><span class="chip" style="--c:${p.info.color}"><i></i>${esc(p.info.name)}</span> &nbsp;${p.done}/${p.total} séries · ${Math.round(p.pct*100)}%</div>`;
+      p.info.ex.forEach(e=>{const a=S.log[k]?.done?.[e.id]||[];const n=a.slice(0,e.sets).filter(Boolean).length;const kg=kgOf(k,e);
+        h+=`<div class="dl"><span>${esc(e.name)}${e.type==='r'&&kg?` · ${fmtKg(kg)} kg`:''}</span><b class="${n>=e.sets?'ok':''}">${n}/${e.sets}</b></div>`});
+    }
+    if(S.log[k]?.note)h+=`<p style="background:var(--card);border-radius:14px;padding:12px;color:var(--soft);white-space:pre-wrap">${esc(S.log[k].note)}</p>`;
+    h+=`<div style="margin-top:18px"><button class="btn acc full" data-a="openday" data-k="${k}">${k>todayKey()?'Voir ce jour':'Ouvrir et cocher'}</button></div>`;
+    return h;
+  });
+}
+
+/* ---------- Minuteur de repos ---------- */
+let restEnd=0,restTick=null,restBeeped=false;
+function startRest(sec){if(!sec)return;restEnd=Date.now()+sec*1000;restBeeped=false;clearInterval(restTick);restTick=setInterval(drawRest,250);drawRest()}
+function stopRest(){restEnd=0;clearInterval(restTick);$('#restBox').innerHTML=''}
+function drawRest(){
+  if(!restEnd)return;const left=Math.ceil((restEnd-Date.now())/1000);
+  if(left<=0&&!restBeeped){restBeeped=true;beep();navigator.vibrate&&navigator.vibrate([200,100,200])}
+  if(left<-4){stopRest();return}
+  $('#restBox').innerHTML=`<div class="rest ${left<=0?'over':''}"><span style="font-size:12px;letter-spacing:.1em">${left<=0?'C\'EST REPARTI':'REPOS'}</span><span class="tm disp">${left<=0?'💪':fmtTime(left).replace(' s','s')}</span><button data-a="rest15">+15 s</button><button data-a="reststop">✕</button></div>`;
+}
+let actx;
+function beep(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();[0,.22].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.18);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.2)})}catch(e){}}
+
+function celebrate(){
+  $('#fx').innerHTML=`<div class="cele"><div><span>🏆</span><b class="disp">Séance<br>validée</b><p>Bien joué, continue comme ça !</p></div></div>`;
+  beep();setTimeout(()=>$('#fx').innerHTML='',2200);
+}
+function toast(t){$('#fx').innerHTML=`<div class="toast">${esc(t)}</div>`;setTimeout(()=>{if($('#fx .toast'))$('#fx').innerHTML=''},1800)}
+
+/* ---------- Actions ---------- */
+document.addEventListener('click',ev=>{
+  // clic sur le fond d'une feuille = fermer
+  if(ev.target.classList.contains('sheet-wrap')){if(sheets.at(-1)?.fn===vEditor){draft=null}closeSheet();return}
+  const b=ev.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,k=ui.date;
+  // débloque l'audio sur iOS au premier geste
+  if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  switch(a){
+    case 'tab':ui.tab=b.dataset.t;if(ui.tab==='today'&&ui.date!==todayKey()){}render();window.scrollTo(0,0);break;
+    case 'day':ui.date=addDays(ui.date,+b.dataset.d);render();break;
+    case 'gotoday':ui.date=todayKey();render();break;
+    case 'set':{
+      const log=ensureLog(k),id=b.dataset.ex,i=+b.dataset.i,e=dayInfo(k).ex.find(x=>x.id===id);
+      const arr=log.done[id]||(log.done[id]=[]);const before=progress(k).pct;
+      arr[i]=!arr[i];save();render(true);
+      if(arr[i]){const after=progress(k).pct;if(after>=1&&before<1){stopRest();celebrate()}else if(k===todayKey())startRest(e.rest)}
+      break;}
+    case 'allsets':{
+      const log=ensureLog(k),id=b.dataset.ex,e=dayInfo(k).ex.find(x=>x.id===id);const arr=log.done[id]||[];
+      const full=arr.slice(0,e.sets).filter(Boolean).length>=e.sets;const before=progress(k).pct;
+      log.done[id]=Array(e.sets).fill(!full);save();render(true);
+      if(!full&&progress(k).pct>=1&&before<1)celebrate();
+      break;}
+    case 'resetday':if(confirmReset()){const log=ensureLog(k);log.done={};save();render(true)}break;
+    case 'pickday':{
+      const cur=dayInfo(k).rid;
+      choiceSheet('Séance du jour',dateLabel(k),cur,v=>{const log=ensureLog(k);log.rid=v||null;log.done={};delete log.ex;if(v)ensureLog(k);save();render()});
+      break;}
+    case 'choose':{const cb=choiceSheet.cb;closeSheet();cb&&cb(b.dataset.v);break}
+    case 'month':ui.month=new Date(ui.month.getFullYear(),ui.month.getMonth()+(+b.dataset.d),1);render();break;
+    case 'calday':daySheet(b.dataset.k);break;
+    case 'openday':ui.date=b.dataset.k;ui.tab='today';sheets=[];renderSheets();render();window.scrollTo(0,0);break;
+    case 'seg':ui.seg=b.dataset.s;render();break;
+    case 'planday':{const d=+b.dataset.d;choiceSheet(JOURS[d],'Quelle séance ce jour-là ?',S.plan[d],v=>{S.plan[d]=v||null;save();render()});break}
+    case 'editr':editRoutine(b.dataset.id);break;
+    case 'newr':editRoutine(null);break;
+    case 'edcancel':draft=null;closeSheet();break;
+    case 'edsave':{
+      const nm=$('[data-edname]')?.value.trim();if(nm)draft.name=nm;
+      const isNew=draft.isNew;delete draft.isNew;
+      const i=S.routines.findIndex(r=>r.id===draft.id);if(i>=0)S.routines[i]=draft;else S.routines.push(draft);
+      save();draft=null;closeSheet();render();toast(isNew?'Séance créée ✓':'Séance enregistrée ✓');break;}
+    case 'edcolor':draft.color=b.dataset.c;keepName();renderSheets();break;
+    case 'step':{
+      const e=draft.exercises[+b.dataset.i],f=b.dataset.f,d=+b.dataset.d;
+      const lim={sets:[1,12],reps:[1,100],secs:[5,7200],kg:[0,500],rest:[0,600]}[f];
+      e[f]=Math.min(lim[1],Math.max(lim[0],Math.round((e[f]+d)*10)/10));keepName();renderSheets();break;}
+    case 'edtype':{const e=draft.exercises[+b.dataset.i];e.type=e.type==='r'?'t':'r';keepName();renderSheets();break}
+    case 'edmove':{const i=+b.dataset.i,j=i+(+b.dataset.d),x=draft.exercises;if(j<0||j>=x.length)break;[x[i],x[j]]=[x[j],x[i]];keepName();renderSheets();break}
+    case 'eddel':draft.exercises.splice(+b.dataset.i,1);keepName();renderSheets();break;
+    case 'eddup':{keepName();const c=clone(draft);c.id=uid();c.name=draft.name+' (copie)';c.exercises.forEach(e=>e.id=uid());S.routines.push(c);save();draft=null;closeSheet();render();toast('Séance dupliquée ✓');break}
+    case 'edremove':
+      if(confirm(`Supprimer « ${draft.name} » ? L'historique des séances passées est conservé.`)){
+        S.routines=S.routines.filter(r=>r.id!==draft.id);for(const d in S.plan)if(S.plan[d]===draft.id)S.plan[d]=null;
+        save();draft=null;closeSheet();render();toast('Séance supprimée');}
+      break;
+    case 'openlib':keepName();libFilter={q:'',g:'Tous'};libAdded=0;openSheet(vLib);break;
+    case 'libg':libFilter.g=b.dataset.g;renderSheets();break;
+    case 'libadd':draft.exercises.push(makeEx(b.dataset.n));libAdded++;renderSheets();break;
+    case 'custom':{
+      const n=$('[data-customname]').value.trim();if(!n){$('[data-customname]').focus();break}
+      const g=$('[data-customgroup]').value,t=$('[data-customtype]').value;
+      draft.exercises.push(makeEx(n,{group:g,type:t,sets:3,reps:10,secs:30,rest:t==='t'?30:60}));libAdded++;renderSheets();toast('Ajouté ✓');break;}
+    case 'libdone':closeSheet();break;
+    case 'rest15':restEnd+=15000;restBeeped=false;drawRest();break;
+    case 'reststop':stopRest();break;
+    case 'export':doExport();break;
+    case 'import':$('#importFile').click();break;
+  }
+});
+function keepName(){const el=$('[data-edname]');if(el&&draft)draft.name=el.value}
+function confirmReset(){return confirm('Décocher toutes les séries de ce jour ?')}
+
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.matches('[data-note]')){const log=S.log[ui.date]||(S.log[ui.date]={done:{},kg:{}});log.note=t.value;save()}
+  if(t.matches('[data-libq]')){libFilter.q=t.value;$('#libList').innerHTML=libList()}
+  if(t.matches('[data-edname]')&&draft)draft.name=t.value;
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.matches('[data-kg]')){const log=ensureLog(ui.date);const v=parseFloat(String(t.value).replace(',','.'));if(isNaN(v))delete log.kg[t.dataset.kg];else log.kg[t.dataset.kg]=v;save();render(true)}
+});
+
+async function doExport(){
+  const data=JSON.stringify(S,null,1),name=`mon-sport-${todayKey()}.json`;
+  const file=new File([data],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Sauvegarde Mon Sport'});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();
+}
+$('#importFile').addEventListener('change',async ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d.routines||!d.plan)throw 0;
+    if(confirm('Remplacer toutes tes données actuelles par cette sauvegarde ?')){S=d;S.log=S.log||{};save();render();toast('Sauvegarde restaurée ✓')}}
+  catch(e){alert("Ce fichier n'est pas une sauvegarde valide.")}
+  ev.target.value='';
+});
+
+// À minuit / au retour sur l'appli : se recaler sur aujourd'hui
+let lastToday=todayKey();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&todayKey()!==lastToday){if(ui.date===lastToday)ui.date=todayKey();lastToday=todayKey();render()}});
+
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
